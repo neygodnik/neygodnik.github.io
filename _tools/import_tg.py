@@ -17,7 +17,7 @@ DATA = os.path.join(ROOT, '_data', 'posts.json')
 IMG = os.path.join(ROOT, 'img', 'posts')
 
 TAG_RUBRIC = {
-    'НовыйМир': 'novyy-mir', 'ПарниВсейЗемли': 'parni-vsey-zemli',
+    'НовыйМир': 'novyy-mir', 'НовыМир': 'novyy-mir', 'ПарниВсейЗемли': 'parni-vsey-zemli',
     'БиблиотекаТоварища': 'biblioteka-tovarishcha', 'ЮрФак': 'yurfak',
     'Кентавризация': 'kentavrizatsiya', 'Забугор': 'zabugor',
 }
