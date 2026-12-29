@@ -225,6 +225,10 @@ def build_post(p, posts, by_id):
     out.append(f'<div class="narrow body">{link_body(p["html"], by_id)}')
     if p.get('video'):
         out.append(f'<p class="note">В этом посте есть видео: <a href="{TG}/{p["id"]}">смотреть в Телеграме</a>.</p>')
+    att = os.path.join(ROOT, '_data', 'attach', f'{p["id"]}.html')
+    if os.path.exists(att):  # большой разбор с графиками под текстом поста
+        out.append('</div>\n<script src="/assets/d3.min.js"></script>\n<script src="/assets/cifry.js"></script>\n'
+                   + open(att, encoding='utf-8').read() + '\n<div class="narrow body">')
     tags = ''.join(f'<a href="/{p["rubric"]}/">#{esc(t)}</a>' for t in p.get('tags', []))
     out.append(f'<p class="tags">{tags}<a href="{TG}/{p["id"]}">Обсудить в Телеграме</a></p>')
     for s in SERIES:
@@ -440,6 +444,21 @@ def build_misc(posts):
           '<p style="margin:0">Возможно, адрес изменился. Начните с <a href="/" style="text-decoration:underline">главной</a>.</p></div>' + FOOT)
 
 
+def build_redirects(by_id):
+    """Короткие адреса из постов в Телеграме: /cifry/ ведёт на пост 441 с разбором."""
+    for short, pid in {'/cifry/': 441}.items():
+        if pid not in by_id:
+            continue
+        u = url(by_id[pid])
+        write(short + 'index.html', f'''<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>{esc(by_id[pid]["title"])} · Неугодник</title>
+<link rel="canonical" href="{SITE}{u}"><meta name="robots" content="noindex">
+<meta property="og:title" content="{esc(by_id[pid]["title"])}"><meta property="og:image" content="{SITE}{by_id[pid]["photos"][0]["src"]}">
+<meta http-equiv="refresh" content="0; url={u}"><script>location.replace("{u}")</script></head>
+<body><p><a href="{u}">{esc(by_id[pid]["title"])}</a></p></body></html>
+''')
+
+
 def main():
     import sys
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -456,6 +475,7 @@ def main():
     build_library()
     build_index(posts)
     build_misc(posts)
+    build_redirects(by_id)
     print('собрано:', len(posts), 'постов')
 
 
