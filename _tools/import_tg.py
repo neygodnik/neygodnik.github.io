@@ -19,7 +19,7 @@ IMG = os.path.join(ROOT, 'img', 'posts')
 TAG_RUBRIC = {
     'НовыйМир': 'novyy-mir', 'НовыМир': 'novyy-mir', 'ПарниВсейЗемли': 'parni-vsey-zemli',
     'БиблиотекаТоварища': 'biblioteka-tovarishcha', 'ЮрФак': 'yurfak',
-    'Кентавризация': 'kentavrizatsiya', 'Забугор': 'zabugor',
+    'Кентавризация': 'kentavrizatsiya', 'Забугор': 'zabugor', 'Путь': 'put',
 }
 SKIP = {1, 2, 3, 4, 22}
 
